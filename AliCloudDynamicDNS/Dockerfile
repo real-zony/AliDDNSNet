@@ -1,8 +1,8 @@
-﻿ARG VERSION=0.0.5
+ARG VERSION=0.0.5
 ARG REVISION=
 
 # Only Alpine package tools run on the target platform (qemu for Arm32).
-FROM --platform=$TARGETPLATFORM alpine:3.24 AS sysroot
+FROM --platform=$TARGETPLATFORM alpine:3.25 AS sysroot
 RUN apk add --no-cache gcc musl-dev zlib-dev
 
 # Restore, IL compilation and clang/lld always execute on the build host, never qemu.
